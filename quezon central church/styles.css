@@ -1209,8 +1209,10 @@ img {
     height: 24px;
 }
 
-/* --- Home: Support Our Ministry (navy band) ---------------------------- */
-.donation {
+/* --- Navy call-to-action band: Home's "Support Our Ministry" and
+   About's "Join Our Church Family" ------------------------------------- */
+.donation,
+.join-us {
     --color-focus: var(--color-gold);
     position: relative;
     overflow: hidden;
@@ -1224,7 +1226,8 @@ img {
 }
 
 /* Faint concentric rings - an echo of the arcs in the Qonnect logo. */
-.donation::before {
+.donation::before,
+.join-us::before {
     content: '';
     position: absolute;
     z-index: -1;
@@ -1262,7 +1265,8 @@ img {
 }
 
 /* On navy the primary button turns candle-gold and the outline turns light. */
-.donation .btn-primary {
+.donation .btn-primary,
+.join-us .btn-primary {
     background: linear-gradient(180deg, var(--color-gold-light), var(--color-gold));
     color: var(--navy-950);
     box-shadow:
@@ -1271,18 +1275,21 @@ img {
         0 12px 26px -10px rgba(201, 162, 75, 0.7);
 }
 
-.donation .btn-primary:hover {
+.donation .btn-primary:hover,
+.join-us .btn-primary:hover {
     background: linear-gradient(180deg, #eed99f, #d4ae58);
     color: var(--navy-950);
 }
 
-.donation .btn-outline {
+.donation .btn-outline,
+.join-us .btn-outline {
     color: #fff;
     border-color: rgba(255, 255, 255, 0.45);
     background: rgba(255, 255, 255, 0.05);
 }
 
-.donation .btn-outline:hover {
+.donation .btn-outline:hover,
+.join-us .btn-outline:hover {
     color: var(--navy-950);
     background: #fff;
     border-color: #fff;
@@ -3071,19 +3078,19 @@ img {
     }
 }
 
-/* about css */
+/* =============================================================
+   ABOUT PAGE
+   ============================================================= */
 
-/* About Page Styles */
-
-/* Our Story Section */
+/* --- Our Story ---------------------------------------------------------- */
 .our-story {
-    padding: 4rem 0;
+    padding: var(--section-y) 0;
 }
 
 .story-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
     align-items: center;
 }
 
@@ -3094,75 +3101,114 @@ img {
 
 .story-text {
     color: var(--color-muted);
-    margin-bottom: 1.5rem;
-    line-height: 1.7;
+    margin-bottom: 1.25rem;
+    font-size: 1.0625rem;
+    line-height: 1.8;
 }
 
+/* The closing scripture line, set as a quotation. */
+.story-text:last-child {
+    margin: 1.75rem 0 0;
+    padding: 0.35rem 0 0.35rem 1.25rem;
+    border-left: 2px solid var(--color-gold);
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--color-ink);
+}
+
+/* Photo with an offset gold frame behind it for a layered, 3D feel. */
 .story-image {
-    border-radius: 0.5rem;
-    overflow: hidden;
+    position: relative;
+    margin: 0 1rem 1rem 0;
+}
+
+.story-image::before {
+    content: '';
+    position: absolute;
+    inset: 1rem -1rem -1rem 1rem;
+    border: 1px solid rgba(201, 162, 75, 0.6);
+    border-radius: var(--radius-lg);
+    pointer-events: none;
 }
 
 .story-image img {
+    position: relative;
+    display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: 3 / 2;
     object-fit: cover;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-alt);
+    box-shadow: var(--shadow-lg);
 }
 
-/* Mission & Vision Section */
+/* --- Mission & Vision --------------------------------------------------- */
 .mission-vision {
-    padding: 4rem 0;
-    background-color: var(--color-surface-alt);
+    padding: var(--section-y) 0;
+    background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201, 162, 75, 0.1), transparent 70%),
+        var(--color-surface-alt);
 }
 
 .mission-vision-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.75rem;
     max-width: 64rem;
     margin: 0 auto;
 }
 
 .mission-card,
 .vision-card {
-    background: white;
-    border-radius: 0.5rem;
-    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    padding: clamp(2rem, 4vw, 2.75rem);
     text-align: center;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* A thin gold light along the top edge. */
+.mission-card::before,
+.vision-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 18%;
+    right: 18%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
 }
 
 .mission-icon,
 .vision-icon {
-    background: var(--color-primary-soft);
-    color: var(--color-primary);
     width: 4rem;
     height: 4rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 1.5rem;
-    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    border-radius: 18px;
+    font-size: 1.5rem;
 }
 
 .mission-card h3,
 .vision-card h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
     margin-bottom: 1rem;
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1.2;
     color: var(--color-ink);
 }
 
 .mission-card p,
 .vision-card p {
     color: var(--color-muted);
-    line-height: 1.6;
+    line-height: 1.75;
 }
 
-/* Core Values Section */
+/* --- Core Values -------------------------------------------------------- */
 .core-values {
-    padding: 4rem 0;
+    padding: var(--section-y) 0;
 }
 
 .values-grid {
@@ -3172,99 +3218,99 @@ img {
 }
 
 .value-card {
-    background: white;
-    border: 1px solid var(--color-border);
-    border-radius: 0.5rem;
-    padding: 1.5rem;
+    padding: 2rem 1.75rem;
     text-align: center;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.value-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.value-icon {
-    background: var(--color-primary-soft);
-    color: var(--color-primary);
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 1rem;
-    font-size: 1.5rem;
 }
 
 .value-card h3 {
-    font-size: 1.125rem;
-    font-weight: 700;
     margin-bottom: 0.75rem;
+    font-size: 1.15rem;
+    font-weight: 700;
     color: var(--color-ink);
 }
 
 .value-card p {
     color: var(--color-muted);
-    font-size: 0.875rem;
-    line-height: 1.6;
+    font-size: 0.925rem;
+    line-height: 1.7;
 }
 
-/* Leadership Section */
+/* The Spirit of Prophecy quotation under each value. */
+.value-card p em {
+    display: block;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+}
+
+/* --- Leadership --------------------------------------------------------- */
 .leadership {
-    padding: 4rem 0;
-    background-color: var(--color-surface-alt);
+    padding: var(--section-y) 0;
+    background: var(--color-surface-alt);
 }
 
 .leadership-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.75rem;
 }
 
 .leader-card {
-    background: white;
-    border-radius: 0.5rem;
-    padding: 1.5rem;
+    padding: 2.25rem 1.75rem 2rem;
     text-align: center;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .leader-image {
     margin-bottom: 1.5rem;
 }
 
+/* Portrait in a white mat with a soft gold halo. */
 .leader-image img {
-    width: 120px;
-    height: 120px;
+    display: block;
+    width: 128px;
+    height: 128px;
+    margin: 0 auto;
     border-radius: 50%;
     object-fit: cover;
-    margin: 0 auto;
+    border: 4px solid #fff;
+    background: var(--color-surface-alt);
+    box-shadow:
+        0 0 0 1px var(--color-border),
+        0 0 0 8px var(--color-gold-soft),
+        0 14px 28px -12px rgba(16, 33, 59, 0.4);
 }
 
 .leader-info h3 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.2rem;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.2;
     color: var(--color-ink);
 }
 
 .leader-title {
-    color: var(--color-primary);
-    font-weight: 500;
     margin-bottom: 1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gold-text);
 }
 
 .leader-bio {
     color: var(--color-muted);
-    font-size: 0.875rem;
-    line-height: 1.6;
+    font-size: 0.925rem;
+    line-height: 1.7;
 }
 
-/* Ministries Section */
+/* --- Ministries --------------------------------------------------------- */
 .ministries {
-    padding: 4rem 0;
+    padding: var(--section-y) 0;
 }
 
 .ministries-grid {
@@ -3274,125 +3320,129 @@ img {
 }
 
 .ministry-card {
-    background: white;
-    border: 1px solid var(--color-border);
-    border-radius: 0.5rem;
-    padding: 1.5rem;
+    padding: 2rem 1.75rem;
     text-align: center;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.ministry-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.ministry-icon {
-    background: var(--color-primary-soft);
-    color: var(--color-primary);
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 1rem;
-    font-size: 1.5rem;
 }
 
 .ministry-card h3 {
-    font-size: 1.125rem;
+    margin-bottom: 0.6rem;
+    font-size: 1.15rem;
     font-weight: 700;
-    margin-bottom: 0.75rem;
     color: var(--color-ink);
 }
 
 .ministry-card p {
     color: var(--color-muted);
-    font-size: 0.875rem;
-    line-height: 1.6;
+    font-size: 0.925rem;
+    line-height: 1.7;
 }
 
-/* Beliefs Section */
+/* --- What We Believe ---------------------------------------------------- */
 .beliefs {
-    padding: 4rem 0;
-    background-color: var(--color-surface-alt);
+    padding: var(--section-y) 0;
+    background: var(--color-surface-alt);
 }
 
 .beliefs-content {
-    max-width: 48rem;
+    display: grid;
+    gap: 1rem;
+    max-width: 50rem;
     margin: 0 auto;
 }
 
+/* Each belief with a gold accent bar down its left edge. */
 .belief-item {
-    background: white;
-    border-radius: 0.5rem;
-    padding: 1.5rem;
-    margin-bottom: 1rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    padding: 1.75rem 1.75rem 1.75rem 2.1rem;
 }
 
-.belief-item h3 img {
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
-    margin-right: -1rem;
-    /* Space between icon and text */
-    margin-left: -8px;
-    /* Nudges icon slightly to the left */
-    vertical-align: middle;
-    /* Keeps it centered with the text */
-    filter: brightness(0) saturate(100%) invert(37%) sepia(96%) saturate(1242%) hue-rotate(199deg) brightness(95%) contrast(92%);
+.belief-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.25rem;
+    bottom: 1.25rem;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(180deg, var(--color-gold-light), var(--color-gold));
 }
 
 .belief-item h3 {
-    font-size: 1.125rem;
-    font-weight: 700;
-    margin-bottom: 0.75rem;
-    color: var(--color-ink);
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.7rem;
+    margin-bottom: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-ink);
 }
 
 .belief-item h3 i {
+    flex-shrink: 0;
+    width: 1.75rem;
+    font-size: 1.15rem;
+    text-align: center;
     color: var(--color-primary);
+}
+
+/* The Godhead's image icon, tinted to the same navy as the FA icons. The
+   glyph fills under half of its PNG, so the image is drawn larger and
+   pulled back with negative margins to occupy the same 1.75rem slot. */
+.belief-item h3 img {
+    flex-shrink: 0;
+    width: 2.8rem;
+    height: 2.8rem;
+    margin: -0.55rem -0.525rem;
+    object-fit: contain;
+    filter: brightness(0) saturate(100%) invert(18%) sepia(43%) saturate(2016%) hue-rotate(196deg) brightness(92%) contrast(92%);
 }
 
 .belief-item p {
     color: var(--color-muted);
-    line-height: 1.6;
+    line-height: 1.75;
 }
 
-/* Join Us Section */
-.join-us {
-    padding: 4rem 0;
-    background: var(--color-primary-softer);
+.belief-item p em {
+    font-family: var(--font-display);
+    font-size: 1.1em;
+    color: var(--color-ink-soft);
 }
 
+/* --- Join Our Church Family (navy band, shares .donation's look) ------ */
 .join-us-content {
     text-align: center;
-    max-width: 48rem;
+    max-width: 44rem;
     margin: 0 auto;
 }
 
 .join-us-content h2 {
-    font-size: 1.875rem;
-    font-weight: 700;
     margin-bottom: 1rem;
-    color: var(--color-ink);
+    font-size: clamp(2rem, 1.35rem + 2.4vw, 3rem);
+    color: #fff;
 }
 
 .join-us-content p {
-    color: var(--color-muted);
-    margin-bottom: 2rem;
-    line-height: 1.6;
+    margin-bottom: 2.25rem;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.82);
 }
 
-/* Responsive Design for About Page */
+/* --- About: larger screens ---------------------------------------------- */
 @media (min-width: 768px) {
     .story-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1.05fr 0.95fr;
+    }
+
+    .story-image {
+        margin: 0 1.25rem 1.25rem 0;
+    }
+
+    .story-image::before {
+        inset: 1.25rem -1.25rem -1.25rem 1.25rem;
     }
 
     .mission-vision-grid {
