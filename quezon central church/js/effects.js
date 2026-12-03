@@ -108,6 +108,7 @@
         '.expect-card',
         '.expect-note',
         '.livestream-container',
+        '.service-item',
         '.calendar-container',
         '.featured-content > *',
         '.category-card',
