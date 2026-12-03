@@ -3186,10 +3186,111 @@ img {
     }
 }
 
+/* =============================================================
+   MOTION & DEPTH
+   The CSS half of js/effects.js. Kept last so it wins over the
+   per-component hover rules above. Everything animates only
+   transform / opacity (GPU-friendly), and all of it switches off
+   under prefers-reduced-motion at the bottom of this section.
+   ============================================================= */
+
+/* --- 3D tilt (cards) ----------------------------------------------------
+   effects.js adds .fx-tilt to cards on fine-pointer devices and feeds the
+   pointer position in as --rx/--ry (rotation) and --mx/--my (sheen). */
+.fx-tilt,
+.fx-tilt:hover {
+    --tilt-dur: 0.6s;
+    position: relative;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, var(--lift, 0px), 0);
+}
+
+.fx-tilt.is-tilting {
+    --tilt-dur: 0.15s;
+    --lift: -6px;
+    box-shadow: var(--shadow-lg);
+    will-change: transform;
+}
+
+/* Soft light that follows the pointer across the card. */
+.fx-tilt::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%),
+            rgba(255, 255, 255, 0.38),
+            rgba(255, 248, 232, 0.10) 35%,
+            rgba(255, 255, 255, 0) 60%);
+    opacity: 0;
+    transition: opacity 0.45s var(--ease-out);
+}
+
+.fx-tilt.is-tilting::after {
+    opacity: 1;
+}
+
+/* --- Scroll reveal -------------------------------------------------------
+   [data-reveal] is only ever added by JS, so with JS off (or reduced
+   motion on) everything is simply visible. It uses the individual
+   translate / scale properties so it composes with the tilt transform. */
+[data-reveal] {
+    transition-property: opacity, translate, scale, transform, box-shadow, border-color, background-color;
+    transition-duration: 0.9s, 0.9s, 0.9s, var(--tilt-dur, 0.45s), 0.45s, 0.3s, 0.3s;
+    transition-timing-function: var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms, 0ms, 0ms;
+}
+
+[data-reveal]:not(.is-revealed) {
+    opacity: 0;
+    translate: 0 28px;
+    scale: 0.97;
+}
+
+/* --- Hero parallax --------------------------------------------------------
+   The photo starts 15% above the hero and effects.js moves it down by up
+   to 15% of the hero's height as the page scrolls. */
+.hero.fx-parallax .hero-image {
+    top: -15%;
+    height: 115%;
+    transform: translate3d(0, var(--hero-shift, 0px), 0);
+    will-change: transform;
+}
+
+/* --- Reduced motion: no tilt, no reveal, no parallax, no animation ------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    [data-reveal] {
+        opacity: 1 !important;
+        translate: none !important;
+        scale: none !important;
+    }
+
+    .fx-tilt,
+    .fx-tilt:hover {
+        transform: none !important;
+    }
+}
+
 /* Print Styles */
 @media print {
     .chat-widget,
     .subscribe-section {
         display: none !important;
+    }
+
+    [data-reveal] {
+        opacity: 1 !important;
+        translate: none !important;
+        scale: none !important;
     }
 }
