@@ -88,13 +88,13 @@
                 <nav class="nav">
                     <a href="index.html" class="nav-link">Home</a>
                     <a href="about.html" class="nav-link">About</a>
-                    <a href="worship.html" class="nav-link active">Sabbath Worship</a>
+                    <a href="worship.html" class="nav-link active" aria-current="page">Sabbath Worship</a>
                     <a href="events.html" class="nav-link">Events</a>
                     <a href="sermons.html" class="nav-link">Sermons</a>
                     <a href="donate.html" class="nav-link">Donate</a>
                     <a href="contact.html" class="nav-link">Contact</a>
                 </nav>
-                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
@@ -105,7 +105,7 @@
     <div class="mobile-menu" id="mobileMenu">
         <a href="index.html" class="mobile-nav-link">Home</a>
         <a href="about.html" class="mobile-nav-link">About</a>
-        <a href="worship.html" class="mobile-nav-link">Sabbath Worship</a>
+        <a href="worship.html" class="mobile-nav-link active" aria-current="page">Sabbath Worship</a>
         <a href="events.html" class="mobile-nav-link">Events</a>
         <a href="sermons.html" class="mobile-nav-link">Sermons</a>
         <a href="donate.html" class="mobile-nav-link">Donate</a>
@@ -340,9 +340,9 @@
             <div class="footer-bottom">
                 <p class="footer-copyright">©2025 Quezon Central Church. All rights reserved.</p>
                 <div class="footer-social">
-                    <a href="https://www.facebook.com/share/1Aq5AoyzRJ/" class="social-link"><i class="fab fa-facebook"></i></a>
-                    <a href="https://www.instagram.com/qonnectmedia?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="social-link"><i class="fab fa-instagram"></i></a>
-                    <a href="https://youtube.com/@quezoncentral8764?si=uBOk5xTX7DsFTvB8" class="social-link"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.facebook.com/share/1Aq5AoyzRJ/" class="social-link" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/qonnectmedia?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://youtube.com/@quezoncentral8764?si=uBOk5xTX7DsFTvB8" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                 </div>
             </div>
         </div>
@@ -350,7 +350,7 @@
 
     <!--Chat Widget with Messenger Integration-->
     <div class="chat-widget" id="chatWidget">
-        <button class="chat-toggle" id="chatToggle">
+        <button class="chat-toggle" id="chatToggle" aria-label="Open church chat">
             <i class="fas fa-comments"></i>
         </button>
         <div class="chat-window" id="chatWindow">
@@ -363,7 +363,7 @@
                     <button class="messenger-connect-btn" id="messengerConnectBtn" title="Connect to Messenger">
                         <i class="fab fa-facebook-messenger"></i>
                     </button>
-                    <button class="chat-close" id="chatClose">
+                    <button class="chat-close" id="chatClose" aria-label="Close chat">
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
@@ -391,8 +391,8 @@
                 </button>
             </div>
             <form class="chat-form" id="chatForm">
-                <textarea placeholder="Type your message..." id="chatInput"></textarea>
-                <button type="submit" class="chat-send">
+                <textarea placeholder="Type your message..." id="chatInput" aria-label="Message"></textarea>
+                <button type="submit" class="chat-send" aria-label="Send message">
                     <i class="fas fa-paper-plane"></i>
                 </button>
             </form>
