@@ -59,57 +59,6 @@
     --section-y: clamp(4rem, 8vw, 6.5rem);
 }
 
-/* --- Custom Sermons Grid (YouTube style, light) --- */
-.media-grid#sermons-grid {
-    background: none;
-    border-radius: 18px;
-    padding: 2rem 1rem;
-    box-shadow: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 2rem;
-}
-
-.yt-video {
-    display: flex;
-    flex-direction: column;
-    background: #fff;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-    text-decoration: none;
-    color: var(--color-ink);
-    transition: transform 0.18s, box-shadow 0.18s;
-    min-height: 340px;
-}
-
-.yt-video:hover {
-    transform: translateY(-4px) scale(1.03);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-}
-
-.yt-video iframe {
-    width: 100%;
-    aspect-ratio: 16/9;
-    border: none;
-    background: var(--color-ink);
-    display: block;
-}
-
-.yt-video h3 {
-    font-size: 1.05rem;
-    font-weight: 600;
-    margin: 1rem 1rem 0.5rem 1rem;
-    color: var(--color-ink);
-    line-height: 1.3;
-    min-height: 2.5em;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-}
-
 /* Reset and Base Styles */
 * {
     margin: 0;
@@ -605,83 +554,164 @@ img {
     }
 }
 
-/* Section Styles */
+/* =============================================================
+   SECTIONS
+   Shared section-heading pattern, the shared card surface and
+   icon tile, then the Home page sections in page order.
+   ============================================================= */
 .section-header {
     text-align: center;
-    margin-bottom: 3rem;
+    max-width: 44rem;
+    margin: 0 auto clamp(2.5rem, 5vw, 3.5rem);
 }
 
 .section-title {
-    font-size: 1.875rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
+    font-size: clamp(2rem, 1.35rem + 2.4vw, 3rem);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: 0.75rem;
+}
+
+/* Gold rule under section titles (left-aligned where the title is). */
+.section-title::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 2px;
+    margin: 0.85rem auto 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+.story-content .section-title::after,
+.contact-info .section-title::after {
+    margin-left: 0;
+    background: linear-gradient(90deg, var(--color-gold), transparent);
 }
 
 .section-subtitle {
+    font-size: 1.0625rem;
     color: var(--color-muted);
-    max-width: 32rem;
+    max-width: 36rem;
     margin: 0 auto;
 }
 
 .section-cta {
     text-align: center;
-    margin-top: 2.5rem;
+    margin-top: clamp(2.25rem, 4vw, 3rem);
 }
 
-/* Worship Times Section */
+/* --- Shared card surface ----------------------------------------------
+   White, hairline warm border, soft layered shadow, generous radius.
+   Section rules further down only add layout and type. Hover depth
+   comes from the tilt in js/effects.js (fine pointers only). */
+.worship-card,
+.event-card,
+.mission-card,
+.vision-card,
+.value-card,
+.leader-card,
+.ministry-card,
+.belief-item,
+.expect-card,
+.impact-card,
+.testimonial-card,
+.faq-item,
+.contact-info-card,
+.category-card,
+.contact-form-container,
+.story-form-container,
+.service-item {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+/* --- Shared icon tile --------------------------------------------------
+   Navy gradient tile with a top highlight, soft drop shadow and a faint
+   halo - a small piece of physical depth on every card. */
+.worship-icon,
+.mission-icon,
+.vision-icon,
+.value-icon,
+.ministry-icon,
+.impact-icon,
+.contact-info-icon,
+.category-icon,
+.method-icon,
+.schedule-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: 0 auto 1.25rem;
+    border-radius: 16px;
+    font-size: 1.35rem;
+    color: #fff;
+    background: linear-gradient(145deg, #2c5796 0%, var(--color-primary) 55%, var(--navy-900) 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 10px 20px -8px rgba(29, 63, 114, 0.55),
+        0 0 0 6px var(--color-primary-softer);
+}
+
+/* --- Home: Sabbath Worship Schedule ------------------------------------ */
 .worship-times {
-    padding: 4rem 0;
-    background-color: var(--color-surface-alt);
+    padding: var(--section-y) 0;
+    background:
+        radial-gradient(ellipse 60% 45% at 50% 0%, rgba(201, 162, 75, 0.1), transparent 70%),
+        var(--color-surface-alt);
 }
 
 .worship-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.5rem;
 }
 
 .worship-card {
-    background: white;
-    border-radius: 0.5rem;
-    padding: 1.5rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    text-align: center;
     display: flex;
     flex-direction: column;
+    text-align: center;
+    padding: 2.25rem 1.75rem 1.75rem;
 }
 
 .worship-icon {
-    background: var(--color-primary-soft);
-    color: var(--color-primary);
     width: 4rem;
     height: 4rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 1rem;
-    font-size: 2rem;
+    font-size: 1.5rem;
+    border-radius: 18px;
 }
 
 .worship-card-title {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
+    color: var(--color-ink);
 }
 
 .worship-card-text {
     color: var(--color-muted);
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
     flex-grow: 1;
 }
 
+/* The service time as a small gold chip. */
 .worship-time {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    color: var(--color-muted);
+    align-self: center;
     margin-top: auto;
+    padding: 0.4rem 0.95rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-gold-soft);
+    color: var(--color-gold-text);
+    font-size: 0.875rem;
+    font-weight: 600;
 }
 
 /* ===== EVENT CARDS =====
@@ -690,13 +720,13 @@ img {
    use the same <div class="event-card"><div class="event-image"><img>...
    shape, so a single set of rules covers card sizing for both. */
 .events {
-    padding: 4rem 0;
+    padding: var(--section-y) 0;
 }
 
 .events-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1.75rem;
     align-items: stretch;
 }
 
@@ -704,27 +734,30 @@ img {
     display: flex;
     flex-direction: column;
     height: 100%;
-    background: white;
-    border: 1px solid var(--color-border);
-    border-radius: 0.5rem;
     overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.event-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 /* Fixed-height image container so every card's photo area is identical
-   regardless of the card's width or the source image's own dimensions.
-   Both the Home page and Events page build the same markup shape:
-   <div class="event-image"><img></div> */
+   regardless of the card's width or the source image's own dimensions. */
 .event-image {
+    position: relative;
     width: 100%;
-    height: 200px;
+    height: 220px;
     overflow: hidden;
     flex-shrink: 0;
+    background: var(--color-surface-alt);
+}
+
+/* A soft navy fade at the foot of each photo. */
+.event-image::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 45%;
+    background: linear-gradient(to top, rgba(11, 21, 38, 0.32), transparent);
+    pointer-events: none;
 }
 
 .event-image img {
@@ -732,59 +765,226 @@ img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.3s ease;
+    transition: transform 0.8s var(--ease-out);
 }
 
 .event-card:hover .event-image img {
-    transform: scale(1.05);
+    transform: scale(1.06);
 }
 
 .event-content {
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 1.5rem;
+    padding: 1.5rem 1.5rem 1.75rem;
 }
 
-.event-title {
-    font-size: 1.25rem;
+/* Home cards are built without the .event-title/.event-description
+   classes (plain h3/p), so style both shapes. */
+.event-title,
+.event-content h3 {
+    font-size: 1.2rem;
     font-weight: 700;
+    line-height: 1.3;
     margin-bottom: 0.5rem;
+    color: var(--color-ink);
 }
 
-.event-description {
+.event-description,
+.event-content p {
     color: var(--color-muted);
-    margin-bottom: 1rem;
-    line-height: 1.5;
+    margin-bottom: 1.25rem;
+    line-height: 1.6;
 }
 
 /* Keep the Register / Volunteer Now / View Details button pinned to the
    bottom of the card no matter how much text precedes it. */
 .event-content .btn {
     margin-top: auto;
+    align-self: flex-start;
 }
 
 @media (max-width: 639px) {
     .event-image {
-        height: 180px;
+        height: 190px;
     }
 }
 
-/* View Full Playlist Card Styles */
+/* --- Home: Media Library ----------------------------------------------- */
+.media-library-section {
+    padding: var(--section-y) 0 calc(var(--section-y) - 1.5rem);
+}
+
+.media-subsection {
+    margin-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.media-subsection:last-child {
+    margin-bottom: 0;
+}
+
+/* Subsection titles flanked by short gold rules. */
+.media-subsection h4.subsection-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 1.25rem + 1.1vw, 2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-ink);
+    text-align: center;
+}
+
+.media-subsection h4.subsection-title::before,
+.media-subsection h4.subsection-title::after {
+    content: '';
+    flex: 0 0 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-gold));
+}
+
+.media-subsection h4.subsection-title::after {
+    background: linear-gradient(90deg, var(--color-gold), transparent);
+}
+
+/* Home's sermon list (#sermons-grid also has .media-grid there). */
+.media-grid#sermons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.75rem;
+    padding: 0;
+}
+
+/* YouTube video cards - used by the Sermons, Morning Manna and Music
+   grids on Home and by the Sermons page. Mostly an iframe, so instead of
+   the pointer tilt they lift toward the viewer on hover. */
+.yt-video {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .yt-video:hover {
+        transform: perspective(1000px) translate3d(0, -6px, 18px);
+        box-shadow: var(--shadow-lg);
+    }
+}
+
+.yt-video iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    background: var(--navy-950);
+}
+
+.yt-video h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 1rem 1.25rem 1.25rem;
+    min-height: 2.8em;
+    color: var(--color-ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+/* "Loading videos..." / error messages script.js puts in the grids. */
+.media-grid > h3,
+.sermons-grid > h3,
+.loading-message {
+    grid-column: 1 / -1;
+    padding: 2.5rem 0;
+    text-align: center;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Fallback cards populateMediaGrid() renders if a playlist fetch fails. */
+.media-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+}
+
+.media-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.media-image {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+.media-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease-out);
+}
+
+.media-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(11, 21, 38, 0.35);
+    color: #fff;
+    font-size: 3rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.media-card:hover .media-overlay {
+    opacity: 1;
+}
+
+.media-card:hover .media-image img {
+    transform: scale(1.05);
+}
+
+.media-content {
+    padding: 1.25rem;
+}
+
+.media-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+}
+
+.media-description {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
 .view-playlist-card {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #fff;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-    transition: transform 0.2s ease;
-}
-
-.view-playlist-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
 .playlist-card-content {
@@ -807,18 +1007,17 @@ img {
     align-items: center;
     gap: 0.75rem;
     padding: 0.75rem 1.5rem;
-    background: #FF0000;
-    color: white;
-    border: none;
-    border-radius: 8px;
+    background: #d10000;
+    color: #fff;
+    border-radius: var(--radius-pill);
     font-size: 1rem;
     font-weight: 600;
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: background 0.2s ease;
 }
 
 .view-playlist-button:hover {
-    background: #cc0000;
+    background: #a80000;
 }
 
 .yt-icon {
@@ -826,101 +1025,47 @@ img {
     height: 24px;
 }
 
-/* Media Library Section */
-.media-library-section {
-    margin-top: 3rem;
-}
-
-.media-library-section .subsection-title {
-    font-size: 1.875rem;
-    margin-bottom: 2rem;
-}
-
-.media-subsection {
-    margin-bottom: 3rem;
-}
-
-.media-subsection h4.subsection-title {
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 1.5rem;
-    text-align: center;
-}
-
-/* .media-grid itself lives in media-grid.css (only the Home page uses it).
-   .media-card is the fallback card populateMediaGrid() renders if the
-   YouTube playlist fetch fails. */
-.media-card {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-}
-
-.media-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.media-image {
-    position: relative;
-    aspect-ratio: 16/9;
-    overflow: hidden;
-}
-
-.media-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.2s;
-}
-
-.media-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity 0.2s;
-    color: white;
-    font-size: 3rem;
-}
-
-.media-card:hover .media-overlay {
-    opacity: 1;
-}
-
-.media-card:hover .media-image img {
-    transform: scale(1.05);
-}
-
-.media-content {
-    padding: 1.25rem;
-}
-
-.media-title {
-    font-size: 1.125rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-}
-
-.media-description {
-    color: var(--color-muted);
-    font-size: 0.875rem;
-}
-
-/* Donation Section */
+/* --- Home: Support Our Ministry (navy band) ---------------------------- */
 .donation {
-    padding: 4rem 0;
-    background: var(--color-primary-softer);
+    --color-focus: var(--color-gold);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: var(--section-y) 0;
+    color: #fff;
+    background:
+        radial-gradient(ellipse 55% 70% at 50% 0%, rgba(201, 162, 75, 0.22), transparent 70%),
+        radial-gradient(ellipse 45% 60% at 100% 100%, rgba(43, 95, 180, 0.28), transparent 70%),
+        linear-gradient(160deg, var(--navy-800), var(--navy-950));
+}
+
+/* Faint concentric rings - an echo of the arcs in the Qonnect logo. */
+.donation::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -220px;
+    right: -180px;
+    width: 560px;
+    height: 560px;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle at center, rgba(230, 201, 127, 0.16) 0 1px, transparent 1px 34px);
+    -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 70%);
+    mask-image: radial-gradient(circle, #000 25%, transparent 70%);
+    pointer-events: none;
+}
+
+.donation .section-title {
+    color: #fff;
+}
+
+.donation .section-subtitle {
+    color: rgba(255, 255, 255, 0.82);
 }
 
 .donation-content {
     text-align: center;
-    max-width: 48rem;
+    max-width: 44rem;
     margin: 0 auto;
 }
 
@@ -929,45 +1074,90 @@ img {
     flex-direction: column;
     gap: 1rem;
     align-items: center;
-    margin-top: 2rem;
+    margin-top: 2.25rem;
 }
 
-/* Contact Section */
+/* On navy the primary button turns candle-gold and the outline turns light. */
+.donation .btn-primary {
+    background: linear-gradient(180deg, var(--color-gold-light), var(--color-gold));
+    color: var(--navy-950);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 1px 2px rgba(0, 0, 0, 0.25),
+        0 12px 26px -10px rgba(201, 162, 75, 0.7);
+}
+
+.donation .btn-primary:hover {
+    background: linear-gradient(180deg, #eed99f, #d4ae58);
+    color: var(--navy-950);
+}
+
+.donation .btn-outline {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.donation .btn-outline:hover {
+    color: var(--navy-950);
+    background: #fff;
+    border-color: #fff;
+}
+
+/* --- Home: Connect With Us --------------------------------------------- */
 .contact {
-    padding: 4rem 0;
+    padding: var(--section-y) 0;
 }
 
 .contact-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: clamp(2rem, 5vw, 4rem);
     align-items: center;
 }
 
+.contact-info .section-subtitle {
+    margin: 0;
+}
+
 .contact-items {
-    margin: 1.5rem 0;
+    display: grid;
+    gap: 1.1rem;
+    margin: 2rem 0;
 }
 
 .contact-item {
     display: flex;
     align-items: flex-start;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
+    gap: 1rem;
 }
 
 .contact-item i {
-    color: var(--color-primary);
-    margin-top: 0.125rem;
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 14px;
+    font-size: 1rem;
+    color: var(--color-primary);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
 }
 
+/* Small gold eyebrow labels: ADDRESS / WORSHIP HOURS / CONTACT. */
 .contact-item h3 {
-    font-weight: 500;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.15rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-gold-text);
 }
 
 .contact-item p {
-    color: var(--color-muted);
+    color: var(--color-ink-soft);
 }
 
 .contact-cta {
@@ -975,9 +1165,47 @@ img {
 }
 
 .contact-map {
-    border-radius: 0.5rem;
+    height: 320px;
+    border-radius: var(--radius-lg);
     overflow: hidden;
-    height: 300px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-alt);
+    box-shadow: var(--shadow-lg);
+}
+
+.contact-map iframe {
+    display: block;
+}
+
+/* --- Home sections: larger screens ------------------------------------- */
+@media (min-width: 768px) {
+    .worship-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.75rem;
+    }
+
+    .events-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .donation-buttons {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-map {
+        height: 420px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .events-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 /* Footer */
@@ -1705,27 +1933,6 @@ img {
         display: none;
     }
 
-    .worship-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .events-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .donation-buttons {
-        flex-direction: row;
-        justify-content: center;
-    }
-
-    .contact-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .contact-map {
-        height: 400px;
-    }
-
     .footer-grid {
         grid-template-columns: repeat(4, 1fr);
     }
@@ -1733,12 +1940,6 @@ img {
     .footer-bottom {
         flex-direction: row;
         justify-content: space-between;
-    }
-}
-
-@media (min-width: 1024px) {
-    .events-grid {
-        grid-template-columns: repeat(3, 1fr);
     }
 }
 
@@ -2357,10 +2558,6 @@ img {
 }
 
 @media (max-width: 480px) {
-    .events-grid {
-        grid-template-columns: 1fr;
-    }
-
     .categories-grid {
         grid-template-columns: 1fr;
     }
