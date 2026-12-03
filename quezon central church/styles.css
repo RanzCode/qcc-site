@@ -2575,10 +2575,28 @@ img {
     color: #991b1b;
 }
 
-/* ===== EVENTS PAGE STYLES ===== */
+/* =============================================================
+   EVENTS PAGE
+   (.events-grid / .event-card are shared with Home - see SECTIONS.)
+   ============================================================= */
+
+/* Sections here use a bare .section-title instead of .section-header. */
+.upcoming-events .section-title,
+.featured-event .section-title,
+.event-categories .section-title {
+    text-align: center;
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+/* Month controls / filters - currently empty in events.html, so the band
+   is hidden until something is put in it. */
 .calendar-nav {
     padding: 2rem 0;
     border-bottom: 1px solid var(--color-border);
+}
+
+.calendar-nav:not(:has(button, a, input, select)) {
+    display: none;
 }
 
 .calendar-controls {
@@ -2601,98 +2619,156 @@ img {
     align-items: center;
 }
 
-/* Calendar */
+/* --- Live Google Calendar, in an elevated frame -------------------------- */
 .calendar-section {
-    padding: 2rem 0;
+    padding: var(--section-y) 0 calc(var(--section-y) - 1rem);
 }
 
 .calendar-container {
     overflow-x: auto;
+    padding: clamp(0.5rem, 1.5vw, 1rem);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
 }
 
-/* Upcoming Events */
+.calendar-container iframe {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius-md);
+}
+
+/* --- Upcoming Events ---------------------------------------------------- */
 .upcoming-events {
-    padding: 4rem 0;
-    background: var(--color-surface-alt);
+    padding: var(--section-y) 0;
+    background:
+        radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201, 162, 75, 0.1), transparent 70%),
+        var(--color-surface-alt);
 }
 
-/* .events-grid / .event-card / .event-image / .event-content and friends
-   are defined once, above, in the "EVENT CARDS" block near .events - both
-   this section and the Home page share those rules. */
-
-/* Featured Event */
+/* --- Featured Event: image and map on the left, details on the right ---- */
 .featured-event {
-    padding: 4rem 0;
+    padding: var(--section-y) 0;
 }
 
 .featured-content {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: center;
-    max-width: 1000px;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "image"
+        "details"
+        "map";
+    gap: 1.75rem;
+    align-items: start;
+    max-width: 68rem;
     margin: 0 auto;
 }
 
 .featured-image {
-    aspect-ratio: 16/9;
-    border-radius: 0.5rem;
+    grid-area: image;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-alt);
+    box-shadow: var(--shadow-lg);
 }
 
 .featured-image img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
+.featured-map {
+    grid-area: map;
+    height: 260px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-alt);
+    box-shadow: var(--shadow-md);
+}
+
+.featured-map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.featured-details {
+    grid-area: details;
+}
+
 .event-badge {
-    display: inline-block;
-    background: var(--color-primary-tint);
-    color: var(--color-primary);
-    padding: 0.25rem 0.75rem;
-    border-radius: 9999px;
-    font-size: 0.875rem;
-    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     margin-bottom: 1rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-gold-soft);
+    color: var(--color-gold-text);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
 }
 
 .featured-title {
-    font-size: 1.75rem;
-    font-weight: 700;
     margin-bottom: 0.75rem;
-    line-height: 1.3;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.5rem + 1.6vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--color-ink);
 }
 
 .featured-description {
+    margin-bottom: 1.75rem;
     color: var(--color-muted);
-    margin-bottom: 1rem;
-    line-height: 1.6;
+    font-size: 1.0625rem;
+    line-height: 1.7;
 }
 
 .featured-info {
-    margin-bottom: 1.5rem;
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 2rem;
 }
 
 .info-item {
     display: flex;
     align-items: flex-start;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
+    gap: 0.9rem;
 }
 
 .info-item i {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 12px;
+    font-size: 0.95rem;
     color: var(--color-primary);
-    margin-top: 0.125rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
 }
 
 .info-item h4 {
+    margin-bottom: 0.1rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    margin-bottom: 0.25rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-gold-text);
 }
 
 .info-item p {
-    color: var(--color-muted);
+    color: var(--color-ink-soft);
 }
 
 .featured-buttons {
@@ -2701,9 +2777,9 @@ img {
     flex-wrap: wrap;
 }
 
-/* Event Categories */
+/* --- Event Categories ---------------------------------------------------- */
 .event-categories {
-    padding: 4rem 0;
+    padding: var(--section-y) 0;
     background: var(--color-surface-alt);
 }
 
@@ -2714,70 +2790,71 @@ img {
 }
 
 .category-card {
-    background: white;
-    border: 1px solid var(--color-border);
-    border-radius: 0.5rem;
-    padding: 2rem;
-    text-decoration: none;
+    display: block;
+    padding: 2rem 1.75rem;
     color: inherit;
-    transition: all 0.3s ease;
+    text-decoration: none;
 }
 
 .category-card:hover {
-    border-color: var(--color-primary);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: rgba(201, 162, 75, 0.55);
 }
 
 .category-icon {
-    background: var(--color-primary-tint);
-    color: var(--color-primary);
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 1rem;
-    transition: all 0.3s ease;
+    margin: 0 0 1.25rem;
+    transition: box-shadow 0.35s ease;
 }
 
 .category-card:hover .category-icon {
-    background: var(--color-primary);
-    color: white;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 12px 24px -8px rgba(29, 63, 114, 0.6),
+        0 0 0 6px var(--color-gold-soft);
 }
 
 .category-card h3 {
-    font-weight: 700;
-    font-size: 1.125rem;
     margin-bottom: 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-ink);
 }
 
 .category-card p {
     color: var(--color-muted);
-    font-size: 0.875rem;
+    font-size: 0.925rem;
+    line-height: 1.65;
 }
 
-/* Add to Calendar */
+/* --- Never Miss an Event: an elevated panel ------------------------------ */
 .add-calendar {
-    padding: 4rem 0;
+    padding: var(--section-y) 0;
 }
 
 .calendar-content {
-    text-align: center;
-    max-width: 600px;
+    position: relative;
+    overflow: hidden;
+    max-width: 46rem;
     margin: 0 auto;
+    padding: clamp(2.25rem, 5vw, 3.5rem) clamp(1.5rem, 5vw, 3.5rem);
+    text-align: center;
+    background:
+        radial-gradient(ellipse 70% 60% at 50% 0%, rgba(201, 162, 75, 0.14), transparent 70%),
+        var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: calc(var(--radius-lg) + 4px);
+    box-shadow: var(--shadow-lg);
 }
 
 .calendar-content h2 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.5rem);
+    color: var(--color-ink);
 }
 
 .calendar-content p {
+    max-width: 32rem;
+    margin: 0 auto 2rem;
     color: var(--color-muted);
-    margin-bottom: 2rem;
 }
 
 .calendar-buttons {
@@ -2787,24 +2864,22 @@ img {
     flex-wrap: wrap;
 }
 
-.calendar-buttons .btn {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+/* --- Events: screen-size adjustments ------------------------------------- */
+@media (min-width: 900px) {
+    .featured-content {
+        grid-template-columns: 1.05fr 1fr;
+        grid-template-areas:
+            "image details"
+            "map   details";
+        column-gap: clamp(2rem, 4vw, 3.5rem);
+    }
+
+    .featured-map {
+        height: 220px;
+    }
 }
 
-/* Additional CSS for new pages */
-
-/* ===== RESPONSIVE DESIGN ===== */
 @media (max-width: 768px) {
-    .tab-buttons {
-        flex-direction: column;
-    }
-
-    .radio-group {
-        grid-template-columns: 1fr;
-    }
-
     .calendar-controls {
         flex-direction: column;
         align-items: stretch;
@@ -2812,19 +2887,6 @@ img {
 
     .calendar-filters {
         flex-direction: column;
-    }
-
-    .featured-content {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
-
-    .featured-title {
-        font-size: 1.5rem;
-    }
-
-    .featured-buttons {
-        justify-content: center;
     }
 
     .calendar-buttons {
@@ -2837,7 +2899,20 @@ img {
     .categories-grid {
         grid-template-columns: 1fr;
     }
+}
 
+/* Donate page: small screens (moved here unchanged; restyled with Donate). */
+@media (max-width: 768px) {
+    .tab-buttons {
+        flex-direction: column;
+    }
+
+    .radio-group {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
     .impact-grid {
         grid-template-columns: 1fr;
     }
