@@ -6,9 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quezon Central Church</title>
     <link rel="icon" type="image/x-icon" href="logo/qonnect.png">
-    <link rel="stylesheet" href="styles.css?v=20260710">
-    <link rel="stylesheet" href="media-grid.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=20261203">
+    <link rel="stylesheet" href="media-grid.css?v=20261203">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="chatbot" href="chatbot.jsx">
 </head>
@@ -23,7 +25,7 @@
                     <span class="logo-text">Quezon Central Church</span>
                 </a>
                 <nav class="nav">
-                    <a href="index.html" class="nav-link active">Home</a>
+                    <a href="index.html" class="nav-link active" aria-current="page">Home</a>
                     <a href="about.html" class="nav-link">About</a>
                     <a href="worship.html" class="nav-link">Sabbath Worship</a>
                     <a href="events.html" class="nav-link">Events</a>
@@ -31,7 +33,7 @@
                     <a href="donate.html" class="nav-link">Donate</a>
                     <a href="contact.html" class="nav-link">Contact</a>
                 </nav>
-                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
@@ -40,7 +42,7 @@
 
     <!-- Mobile Menu -->
     <div class="mobile-menu" id="mobileMenu">
-        <a href="index.html" class="mobile-nav-link active">Home</a>
+        <a href="index.html" class="mobile-nav-link active" aria-current="page">Home</a>
         <a href="about.html" class="mobile-nav-link">About</a>
         <a href="worship.html" class="mobile-nav-link">Sabbath Worship</a>
         <a href="events.html" class="mobile-nav-link">Events</a>
@@ -51,10 +53,13 @@
 
     <main>
         <!-- Hero Section -->
-        <section class="hero">
+        <section class="hero hero--home">
             <div class="hero-overlay">
             </div>
             <img src="logo/coverphoto.png" alt="Church Worship" class="hero-image">
+            <!-- Decorative light field: a CSS glow everywhere, plus drifting
+                 WebGL lights from js/hero-3d.js on larger screens. -->
+            <div class="hero-fx" aria-hidden="true"></div>
             <div class="container hero-content">
                 <div class="livestream-placeholder">
                     <iframe src="https://www.youtube.com/embed/gwY1VAmuZpA?si=5SzXFlAkURJ2jy8-"
@@ -305,13 +310,13 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p class="footer-copyright">©2025 Quezon Central Church. All rights reserved.</p>
+                <p class="footer-copyright">©2026 Quezon Central Church. All rights reserved.</p>
                 <div class="footer-social">
-                    <a href="https://www.facebook.com/share/1Aq5AoyzRJ/" class="social-link"><i
+                    <a href="https://www.facebook.com/share/1Aq5AoyzRJ/" class="social-link" aria-label="Facebook"><i
                             class="fab fa-facebook"></i></a>
                     <a href="https://www.instagram.com/qonnectmedia?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
-                        class="social-link"><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.youtube.com/@qonnectmediamusic/featured" class="social-link"><i
+                        class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/@qonnectmediamusic/featured" class="social-link" aria-label="YouTube"><i
                             class="fab fa-youtube"></i></a>
                 </div>
             </div>
@@ -320,7 +325,7 @@
 
     <!--Chat Widget with Messenger Integration-->
     <div class="chat-widget" id="chatWidget">
-        <button class="chat-toggle" id="chatToggle">
+        <button class="chat-toggle" id="chatToggle" aria-label="Open church chat">
             <i class="fas fa-comments"></i>
         </button>
         <div class="chat-window" id="chatWindow">
@@ -333,7 +338,7 @@
                     <button class="messenger-connect-btn" id="messengerConnectBtn" title="Connect to Messenger">
                         <i class="fab fa-facebook-messenger"></i>
                     </button>
-                    <button class="chat-close" id="chatClose">
+                    <button class="chat-close" id="chatClose" aria-label="Close chat">
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
@@ -362,8 +367,8 @@
                 </button>
             </div>
             <form class="chat-form" id="chatForm">
-                <textarea placeholder="Type your message..." id="chatInput"></textarea>
-                <button type="submit" class="chat-send">
+                <textarea placeholder="Type your message..." id="chatInput" aria-label="Message"></textarea>
+                <button type="submit" class="chat-send" aria-label="Send message">
                     <i class="fas fa-paper-plane"></i>
                 </button>
             </form>
@@ -408,7 +413,9 @@
     <script src="messenger-config.js"></script>
     <script src="js/suncalc.js"></script>
     <script src="js/sabbath-context.js"></script>
-    <script src="script.js?v=20260710"></script>
+    <script src="script.js?v=20261203"></script>
+    <script src="js/effects.js?v=20261203" defer></script>
+    <script type="module" src="js/hero-3d.js?v=20261203"></script>
     <script src="js/embed-utils.js"></script>
     <script src="js/post-grid-loader.js"></script>
 

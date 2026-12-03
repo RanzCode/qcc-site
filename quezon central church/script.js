@@ -773,32 +773,11 @@ function loadDevotional() {
 // Placeholder for prayer request form URL - replace with your API call
 const prayerRequestFormUrl = 'https://forms.gle/your-prayer-request-form';
 
-// Intersection Observer for animations
-function initializeAnimations() {
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-
-    const animatedElements = document.querySelectorAll('.worship-card, .event-card, .media-card, .devotional-card, .prayer-request-card');
-    
-    animatedElements.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
-    });
-}
+// Scroll-reveal animations now live in js/effects.js (class-based, so they
+// don't fight the card tilt with inline transforms, and they also cover
+// cards rendered after load). Kept as a no-op because the page init above
+// still awaits it.
+function initializeAnimations() {}
 
 // === DONATION SECTION LOGIC ===
 document.addEventListener('DOMContentLoaded', function () {
