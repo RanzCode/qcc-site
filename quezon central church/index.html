@@ -53,10 +53,13 @@
 
     <main>
         <!-- Hero Section -->
-        <section class="hero">
+        <section class="hero hero--home">
             <div class="hero-overlay">
             </div>
             <img src="logo/coverphoto.png" alt="Church Worship" class="hero-image">
+            <!-- Decorative light field: a CSS glow everywhere, plus drifting
+                 WebGL lights from js/hero-3d.js on larger screens. -->
+            <div class="hero-fx" aria-hidden="true"></div>
             <div class="container hero-content">
                 <div class="livestream-placeholder">
                     <iframe src="https://www.youtube.com/embed/gwY1VAmuZpA?si=5SzXFlAkURJ2jy8-"
@@ -412,6 +415,7 @@
     <script src="js/sabbath-context.js"></script>
     <script src="script.js?v=20261203"></script>
     <script src="js/effects.js?v=20261203" defer></script>
+    <script type="module" src="js/hero-3d.js?v=20261203"></script>
     <script src="js/embed-utils.js"></script>
     <script src="js/post-grid-loader.js"></script>
 
