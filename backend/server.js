@@ -17,6 +17,8 @@ const eventsRoutes = require('./routes/events');
 const featuredEventRoutes = require('./routes/featured-event');
 const musicMediaRoutes = require('./routes/music-media');
 const postsRoutes = require('./routes/posts');
+const presentationsRoutes = require('./routes/presentations');
+const remoteRoutes = require('./routes/remote');
 const sabbathSchoolRoutes = require('./routes/sabbath-school');
 const sermonsRoutes = require('./routes/sermons');
 const storiesRoutes = require('./routes/stories');
@@ -31,20 +33,14 @@ mongoose.connect(process.env.MONGODB_URI, {
   console.error('MongoDB connection error:', err);
 });
 
-const defaultOrigins = [
-  'http://localhost:3000',
-  'http://127.0.0.1:3000',
-  'http://localhost:5500',
-  'http://127.0.0.1:5500',
-  'https://qccqonnect.org',
-  'https://www.qccqonnect.org',
-];
-const allowedOrigins = (process.env.CORS_ORIGINS
-  ? process.env.CORS_ORIGINS.split(',').map((origin) => origin.trim())
-  : defaultOrigins
-);
+const { allowedOrigins } = require('./config/origins');
 
 const app = express();
+
+// Render (and any reverse proxy in front of it) sets X-Forwarded-For; trust the
+// first hop so rate limits see each visitor's real IP instead of the proxy's.
+app.set('trust proxy', 1);
+
 app.use(cors({
   origin(origin, callback) {
     // Allow requests with no origin (curl, server-to-server, mobile apps)
@@ -80,6 +76,9 @@ app.use('/api/events', eventsRoutes);
 app.use('/api/featured-event', featuredEventRoutes);
 app.use('/api/music-media', musicMediaRoutes);
 app.use('/api/posts', postsRoutes);
+// Live Presentation: admin-only management, and the separate public remote API
+app.use('/api/presentations', presentationsRoutes);
+app.use('/api/remote', remoteRoutes);
 app.use('/api/sabbath-school', sabbathSchoolRoutes);
 app.use('/api/sermons', sermonsRoutes);
 app.use('/api/stories', storiesRoutes);

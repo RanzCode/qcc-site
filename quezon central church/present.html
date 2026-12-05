@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Presentation Display - Quezon Central Church</title>
+    <link rel="icon" type="image/x-icon" href="logo/qonnect.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            height: 100%;
+            background: #000;
+            color: #e5e7eb;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+        #stage {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #slide {
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+        }
+        body.blackout #slide { visibility: hidden; }
+        body.hide-cursor { cursor: none; }
+
+        .message {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            text-align: center;
+            padding: 2rem;
+            background: #000;
+            z-index: 5;
+        }
+        .message h1 { margin: 0; font-size: 1.6rem; font-weight: 600; }
+        .message p { margin: 0; color: #9ca3af; }
+        .message a { color: #93c5fd; }
+
+        #toolbar {
+            position: fixed;
+            left: 50%;
+            bottom: 1.25rem;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            background: rgba(17, 24, 39, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            z-index: 10;
+            transition: opacity 0.3s;
+            font-size: 0.85rem;
+        }
+        body.idle #toolbar { opacity: 0; pointer-events: none; }
+        #toolbar button {
+            font: inherit;
+            color: #e5e7eb;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            padding: 0.35rem 0.8rem;
+            cursor: pointer;
+        }
+        #toolbar button:hover { background: rgba(255, 255, 255, 0.1); }
+        #counter { font-variant-numeric: tabular-nums; min-width: 4.5rem; text-align: center; }
+        #conn {
+            width: 0.55rem; height: 0.55rem; border-radius: 50%;
+            background: #f59e0b;
+        }
+        #conn.ok { background: #22c55e; }
+
+        #joinOverlay {
+            position: fixed;
+            right: 1.5rem;
+            top: 1.5rem;
+            width: min(30vh, 320px);
+            background: #fff;
+            color: #111827;
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+            z-index: 8;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            display: none;
+        }
+        body.show-join #joinOverlay { display: block; }
+        #joinQr svg { width: 100%; height: auto; display: block; }
+        #joinOverlay p { margin: 0.5rem 0 0; font-size: 0.9rem; font-weight: 600; }
+
+        #help {
+            position: fixed;
+            left: 1.25rem;
+            top: 1.25rem;
+            font-size: 0.75rem;
+            color: #9ca3af;
+            background: rgba(17, 24, 39, 0.88);
+            border-radius: 0.5rem;
+            padding: 0.6rem 0.8rem;
+            line-height: 1.6;
+            z-index: 10;
+            transition: opacity 0.3s;
+        }
+        body.idle #help { opacity: 0; }
+    </style>
+</head>
+<body class="hide-cursor">
+    <div id="stage"><canvas id="slide" aria-label="Current slide"></canvas></div>
+
+    <div class="message" id="message">
+        <h1 id="messageTitle">Loading presentation…</h1>
+        <p id="messageText"></p>
+    </div>
+
+    <div id="joinOverlay" aria-live="polite">
+        <div id="joinQr"></div>
+        <p>Scan to control slides</p>
+    </div>
+
+    <div id="help">
+        → / Space: next &nbsp;·&nbsp; ←: back &nbsp;·&nbsp; F: full screen<br>
+        Q: show join QR &nbsp;·&nbsp; B: black screen
+    </div>
+
+    <div id="toolbar">
+        <span id="conn" title="Connection"></span>
+        <button type="button" id="prevBtn" aria-label="Previous slide">←</button>
+        <span id="counter">– / –</span>
+        <button type="button" id="nextBtn" aria-label="Next slide">→</button>
+        <button type="button" id="qrBtn">QR</button>
+        <button type="button" id="fsBtn">Full screen</button>
+    </div>
+
+    <script src="js/api-config.js"></script>
+    <script src="js/admin-auth.js"></script>
+    <script src="js/live-stream.js"></script>
+    <script src="js/pdf-loader.js"></script>
+    <script>
+    (function () {
+        const sessionId = new URLSearchParams(window.location.search).get('s');
+        const canvas = document.getElementById('slide');
+        const ctx = canvas.getContext('2d');
+        const cache = new Map(); // pageNumber -> { key, bitmapCanvas }
+        let pdf = null;
+        let session = null;
+        let shownSlide = 0;
+        let renderTask = null;
+        let renderToken = 0;
+        let stream = null;
+
+        function showMessage(title, text) {
+            document.getElementById('messageTitle').textContent = title;
+            document.getElementById('messageText').textContent = text || '';
+            document.getElementById('message').style.display = 'flex';
+        }
+        function hideMessage() {
+            document.getElementById('message').style.display = 'none';
+        }
+
+        function sessionUrl(path) {
+            return '/api/presentations/sessions/' + encodeURIComponent(sessionId) + (path || '');
+        }
+
+        async function api(path, options) {
+            const res = await AdminAuth.authFetch(path, options);
+            if (!res.ok) {
+                let data = {};
+                try { data = await res.json(); } catch (e) {}
+                const err = new Error(data.error || 'Request failed');
+                err.status = res.status;
+                throw err;
+            }
+            return res;
+        }
+
+        // ---------------- rendering ----------------
+
+        function sizeKey() {
+            return window.innerWidth + 'x' + window.innerHeight + '@' + (window.devicePixelRatio || 1);
+        }
+
+        async function renderPageToCanvas(pageNumber) {
+            const key = sizeKey();
+            const hit = cache.get(pageNumber);
+            if (hit && hit.key === key) return hit.canvas;
+
+            const page = await pdf.getPage(pageNumber);
+            const base = page.getViewport({ scale: 1 });
+            const dpr = window.devicePixelRatio || 1;
+            const scale = Math.min(window.innerWidth / base.width, window.innerHeight / base.height) * dpr;
+            const viewport = page.getViewport({ scale });
+
+            const off = document.createElement('canvas');
+            off.width = Math.floor(viewport.width);
+            off.height = Math.floor(viewport.height);
+            const task = page.render({ canvasContext: off.getContext('2d'), viewport });
+            renderTask = task;
+            await task.promise;
+            cache.set(pageNumber, { key, canvas: off });
+
+            // keep memory bounded: only pages near the current one
+            for (const n of cache.keys()) {
+                if (Math.abs(n - pageNumber) > 3) cache.delete(n);
+            }
+            return off;
+        }
+
+        async function show(slide, force) {
+            if (!pdf) return;
+            slide = Math.min(Math.max(1, slide), pdf.numPages);
+            if (slide === shownSlide && !force) return;
+            const token = ++renderToken;
+            try {
+                const off = await renderPageToCanvas(slide);
+                if (token !== renderToken) return;
+                canvas.width = off.width;
+                canvas.height = off.height;
+                const dpr = window.devicePixelRatio || 1;
+                canvas.style.width = (off.width / dpr) + 'px';
+                canvas.style.height = (off.height / dpr) + 'px';
+                ctx.drawImage(off, 0, 0);
+                shownSlide = slide;
+                hideMessage();
+                prefetch(slide);
+            } catch (e) {
+                if (e && e.name === 'RenderingCancelledException') return;
+                console.error(e);
+            }
+        }
+
+        function prefetch(slide) {
+            // Render neighbours in the background so NEXT/BACK feel instant.
+            setTimeout(async function () {
+                for (const n of [slide + 1, slide - 1]) {
+                    if (n >= 1 && n <= pdf.numPages && renderToken && shownSlide === slide) {
+                        try { await renderPageToCanvas(n); } catch (e) {}
+                    }
+                }
+            }, 50);
+        }
+
+        function updateCounter() {
+            const total = session && session.slideCount ? session.slideCount : (pdf ? pdf.numPages : '–');
+            document.getElementById('counter').textContent = (session ? session.currentSlide : '–') + ' / ' + total;
+        }
+
+        // ---------------- session ----------------
+
+        async function navigate(action) {
+            if (!session) return;
+            try {
+                await api(sessionUrl('/navigate'), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action })
+                });
+            } catch (e) {
+                console.warn(e.message);
+            }
+        }
+
+        async function loadJoinQr() {
+            try {
+                const res = await api(sessionUrl('/join-link') + '?origin=' + encodeURIComponent(window.location.origin));
+                const data = await res.json();
+                document.getElementById('joinQr').innerHTML = data.qrSvg; // SVG from our own API
+            } catch (e) {
+                document.getElementById('joinQr').textContent = 'QR unavailable';
+            }
+        }
+
+        function ended() {
+            if (stream) stream.halt();
+            session = null;
+            showMessage('This presentation has ended', 'You can close this window.');
+        }
+
+        function connect() {
+            stream = LiveStream.open(apiUrl(sessionUrl('/stream')), {
+                token: AdminAuth.getToken(),
+                onEvent: function (event, data) {
+                    if (event === 'ended') return ended();
+                    session = data;
+                    updateCounter();
+                    show(data.currentSlide);
+                },
+                onStatus: function (status, httpStatus) {
+                    document.getElementById('conn').className = status === 'open' ? 'ok' : '';
+                    if (status === 'closed' && httpStatus === 401) AdminAuth.logout();
+                    else if (status === 'closed' && httpStatus) ended();
+                }
+            });
+        }
+
+        async function start() {
+            if (!sessionId) return showMessage('No session selected', 'Launch a presentation from the Admin Dashboard.');
+
+            const user = await AdminAuth.requireAdminAuth();
+            if (!user) return;
+
+            try {
+                const info = await (await api(sessionUrl())).json();
+                session = info.session;
+                if (session.status !== 'active') return ended();
+
+                showMessage('Loading presentation…', session.title);
+                const file = await api('/api/presentations/' + encodeURIComponent(session.presentationId) + '/file');
+                pdf = await PdfLoader.openPdf(await file.arrayBuffer());
+
+                if (pdf.numPages !== session.slideCount) {
+                    api(sessionUrl('/slide-count'), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ slideCount: pdf.numPages })
+                    }).catch(function () {});
+                }
+
+                document.title = session.title + ' — Presentation';
+                updateCounter();
+                await show(session.currentSlide, true);
+                connect();
+                loadJoinQr();
+            } catch (e) {
+                if (e.status === 404 || e.status === 410) return ended();
+                showMessage('Could not load the presentation', e.message);
+            }
+        }
+
+        // ---------------- controls ----------------
+
+        function toggleFullscreen() {
+            if (document.fullscreenElement) document.exitFullscreen();
+            else document.documentElement.requestFullscreen().catch(function () {});
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.altKey || e.ctrlKey || e.metaKey) return;
+            switch (e.key) {
+                case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter': case 'n': case 'N':
+                    e.preventDefault(); navigate('next'); break;
+                case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'p': case 'P':
+                    e.preventDefault(); navigate('prev'); break;
+                case 'Home': navigate('first'); break;
+                case 'End': navigate('last'); break;
+                case 'f': case 'F': toggleFullscreen(); break;
+                case 'q': case 'Q': document.body.classList.toggle('show-join'); break;
+                case 'b': case 'B': case '.': document.body.classList.toggle('blackout'); break;
+            }
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', function () { navigate('prev'); });
+        document.getElementById('nextBtn').addEventListener('click', function () { navigate('next'); });
+        document.getElementById('qrBtn').addEventListener('click', function () { document.body.classList.toggle('show-join'); });
+        document.getElementById('fsBtn').addEventListener('click', toggleFullscreen);
+
+        // Hide toolbar + cursor when the mouse is still.
+        let idleTimer = null;
+        function wake() {
+            document.body.classList.remove('idle', 'hide-cursor');
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(function () { document.body.classList.add('idle', 'hide-cursor'); }, 2500);
+        }
+        document.addEventListener('mousemove', wake);
+        wake();
+
+        let resizeTimer = null;
+        window.addEventListener('resize', function () {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function () {
+                cache.clear();
+                if (shownSlide) show(shownSlide, true);
+            }, 150);
+        });
+
+        start();
+    })();
+    </script>
+</body>
+</html>
