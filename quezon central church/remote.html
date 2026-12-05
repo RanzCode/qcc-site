@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#0f172a">
+    <title>Presentation Remote - Quezon Central Church</title>
+    <link rel="icon" type="image/x-icon" href="logo/qonnect.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html, body { margin: 0; height: 100%; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        header {
+            padding: 1rem 1.25rem 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+        .brand { font-size: 0.75rem; color: #94a3b8; letter-spacing: 0.04em; text-transform: uppercase; }
+        #title { margin: 0.2rem 0 0; font-size: 1.05rem; font-weight: 600; word-break: break-word; }
+        #conn { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #f59e0b; flex-shrink: 0; }
+        #conn.ok { background: #22c55e; }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 0.75rem 1.25rem 1.25rem;
+            gap: 1rem;
+            min-height: 0;
+        }
+        .screen { display: none; flex: 1; flex-direction: column; gap: 1rem; }
+        .screen.active { display: flex; }
+
+        .center {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 0.75rem;
+        }
+        .center h2 { margin: 0; font-size: 1.3rem; }
+        .center p { margin: 0; color: #94a3b8; line-height: 1.5; max-width: 22rem; }
+
+        label { font-size: 0.85rem; color: #94a3b8; }
+        input[type="text"] {
+            width: 100%;
+            font: inherit;
+            font-size: 1rem;
+            padding: 0.8rem 0.9rem;
+            border-radius: 0.6rem;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #f1f5f9;
+            -webkit-user-select: text;
+            user-select: text;
+        }
+        .primary {
+            width: 100%;
+            font: inherit;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 0.6rem;
+            background: #3b82f6;
+            color: #fff;
+            cursor: pointer;
+        }
+        .primary:disabled { opacity: 0.6; }
+        .error { color: #fca5a5; font-size: 0.9rem; min-height: 1.2em; text-align: center; }
+
+        .counter {
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+        .counter .big { font-size: 3.25rem; font-weight: 700; line-height: 1; }
+        .counter .of { color: #94a3b8; font-size: 1rem; margin-top: 0.25rem; }
+        .notice {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #fcd34d;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 0.6rem;
+            padding: 0.6rem 0.8rem;
+            display: none;
+        }
+        .notice.show { display: block; }
+
+        .pad {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 0.85rem;
+            min-height: 12rem;
+        }
+        .pad button {
+            font: inherit;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            border-radius: 1rem;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #f1f5f9;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: transform 0.06s, background 0.15s;
+        }
+        .pad #nextBtn { background: #2563eb; border-color: #3b82f6; }
+        .pad button:active:not(:disabled) { transform: scale(0.97); }
+        .pad button:disabled { opacity: 0.35; cursor: default; }
+
+        .leave {
+            align-self: center;
+            font: inherit;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            background: none;
+            border: none;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+        .spinner {
+            width: 2.25rem; height: 2.25rem;
+            border: 3px solid #334155;
+            border-top-color: #3b82f6;
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <div class="brand">QCC Presentation Remote</div>
+            <h1 id="title">Connecting…</h1>
+        </div>
+        <span id="conn" title="Connection"></span>
+    </header>
+
+    <main>
+        <!-- Join -->
+        <section class="screen" id="screenJoin">
+            <div class="center">
+                <h2>Join the presentation</h2>
+                <p>Enter a name so the presenter knows who is connecting.</p>
+            </div>
+            <form id="joinForm" style="display:flex; flex-direction:column; gap:0.6rem;">
+                <label for="nameInput">Your name or device</label>
+                <input type="text" id="nameInput" maxlength="40" placeholder="e.g. Pastor's phone" autocomplete="nickname">
+                <button type="submit" class="primary" id="joinBtn">Join</button>
+                <div class="error" id="joinError" role="alert"></div>
+            </form>
+        </section>
+
+        <!-- Waiting / loading -->
+        <section class="screen" id="screenWait">
+            <div class="center">
+                <div class="spinner"></div>
+                <h2 id="waitTitle">Connecting…</h2>
+                <p id="waitText"></p>
+            </div>
+            <button type="button" class="leave" data-leave>Leave</button>
+        </section>
+
+        <!-- Controller -->
+        <section class="screen" id="screenControl">
+            <div class="counter" aria-live="polite">
+                <div class="big" id="current">–</div>
+                <div class="of" id="total"></div>
+            </div>
+            <div class="notice" id="notice"></div>
+            <div class="pad">
+                <button type="button" id="prevBtn" aria-label="Previous slide">BACK</button>
+                <button type="button" id="nextBtn" aria-label="Next slide">NEXT</button>
+            </div>
+            <div class="error" id="controlError" role="alert"></div>
+            <button type="button" class="leave" data-leave>Leave session</button>
+        </section>
+
+        <!-- Final states -->
+        <section class="screen" id="screenDone">
+            <div class="center">
+                <h2 id="doneTitle">Session ended</h2>
+                <p id="doneText"></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/api-config.js"></script>
+    <script src="js/live-stream.js"></script>
+    <script>
+    (function () {
+        // The join key arrives in the URL fragment (#k=...), which browsers do not
+        // send to servers. Read it, then remove it from the address bar.
+        const params = new URLSearchParams(window.location.search);
+        const sessionId = params.get('s') || '';
+        const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+        const joinKey = hashParams.get('k') || '';
+        if (window.location.hash) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+
+        const STORAGE_KEY = 'qcc_remote_' + sessionId;
+        let deviceToken = null;
+        let stream = null;
+        let state = null;
+        let wakeLock = null;
+        let busy = false;
+
+        const $ = function (id) { return document.getElementById(id); };
+
+        function screen(name) {
+            document.querySelectorAll('.screen').forEach(function (el) { el.classList.remove('active'); });
+            $('screen' + name).classList.add('active');
+        }
+
+        function done(title, text) {
+            if (stream) stream.halt();
+            stream = null;
+            forget();
+            releaseWakeLock();
+            $('conn').className = '';
+            $('doneTitle').textContent = title;
+            $('doneText').textContent = text || '';
+            screen('Done');
+        }
+
+        function remember(token) {
+            deviceToken = token;
+            try { localStorage.setItem(STORAGE_KEY, token); } catch (e) {}
+        }
+        function forget() {
+            deviceToken = null;
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        }
+
+        function url(path) {
+            return apiUrl('/api/remote/sessions/' + encodeURIComponent(sessionId) + path);
+        }
+
+        async function post(path, body, auth) {
+            const headers = { 'Content-Type': 'application/json' };
+            if (auth) headers.Authorization = 'Bearer ' + deviceToken;
+            const res = await fetch(url(path), { method: 'POST', headers: headers, body: JSON.stringify(body || {}) });
+            let data = {};
+            try { data = await res.json(); } catch (e) {}
+            return { ok: res.ok, status: res.status, data: data };
+        }
+
+        // ---------------- rendering ----------------
+
+        function render() {
+            if (!state) return;
+            $('title').textContent = state.title || 'Presentation';
+
+            if (state.you && state.you.status === 'pending') {
+                $('waitTitle').textContent = 'Waiting for approval';
+                $('waitText').textContent = 'The presenter needs to approve this device before it can change slides.';
+                screen('Wait');
+                return;
+            }
+
+            $('current').textContent = state.currentSlide;
+            $('total').textContent = state.slideCount ? 'of ' + state.slideCount : '';
+
+            const notice = $('notice');
+            if (!state.remoteControlEnabled) {
+                notice.textContent = 'The presenter has paused remote control.';
+                notice.classList.add('show');
+            } else {
+                notice.classList.remove('show');
+            }
+
+            $('prevBtn').disabled = !state.canControl || state.currentSlide <= 1;
+            $('nextBtn').disabled = !state.canControl || (state.slideCount > 0 && state.currentSlide >= state.slideCount);
+            screen('Control');
+            requestWakeLock();
+        }
+
+        // ---------------- connection ----------------
+
+        function connect() {
+            if (stream) stream.halt();
+            $('waitTitle').textContent = 'Connecting…';
+            $('waitText').textContent = '';
+            if (!state) screen('Wait');
+
+            stream = LiveStream.open(url('/stream'), {
+                token: deviceToken,
+                onEvent: function (event, data) {
+                    if (event === 'ended') return done('This presentation has ended', 'Thank you! You can close this page.');
+                    if (event === 'revoked') return done('Disconnected', 'The presenter disconnected this device.');
+                    state = data;
+                    render();
+                },
+                onStatus: function (status, httpStatus) {
+                    $('conn').className = status === 'open' ? 'ok' : '';
+                    if (status !== 'closed' || !httpStatus) return;
+                    if (httpStatus === 410) return done('This presentation has ended', 'Thank you! You can close this page.');
+                    if (httpStatus === 403) return done('Disconnected', 'The presenter disconnected this device.');
+                    // 401/404: our device token is no longer valid for this session.
+                    forget();
+                    if (joinKey) { state = null; screen('Join'); }
+                    else done('Session not available', 'Ask the presenter for a new link or QR code.');
+                }
+            });
+        }
+
+        async function join(e) {
+            e.preventDefault();
+            $('joinError').textContent = '';
+            $('joinBtn').disabled = true;
+            try {
+                const result = await post('/join', { key: joinKey, name: $('nameInput').value.trim() });
+                if (!result.ok) {
+                    $('joinError').textContent = result.data.error || 'Could not join.';
+                    return;
+                }
+                remember(result.data.deviceToken);
+                state = result.data.state;
+                render();
+                connect();
+            } catch (err) {
+                $('joinError').textContent = 'Network error. Check your connection and try again.';
+            } finally {
+                $('joinBtn').disabled = false;
+            }
+        }
+
+        async function navigate(action) {
+            if (busy || !state || !state.canControl) return;
+            busy = true;
+            $('controlError').textContent = '';
+            if (navigator.vibrate) navigator.vibrate(15);
+            try {
+                const result = await post('/navigate', { action: action }, true);
+                if (result.ok) {
+                    state = result.data.state;
+                    render();
+                } else if (result.status === 410) {
+                    done('This presentation has ended', 'Thank you! You can close this page.');
+                } else if (result.status === 401) {
+                    done('Session not available', 'Ask the presenter for a new link or QR code.');
+                } else if (result.status !== 429) {
+                    $('controlError').textContent = result.data.error || 'Could not change the slide.';
+                }
+            } catch (err) {
+                $('controlError').textContent = 'Network error. Trying to reconnect…';
+            } finally {
+                setTimeout(function () { busy = false; }, 150);
+            }
+        }
+
+        async function leave() {
+            if (!window.confirm('Leave this presentation?')) return;
+            if (deviceToken) {
+                try { await post('/leave', {}, true); } catch (e) {}
+            }
+            done('You left the session', 'Scan the QR code again to rejoin.');
+        }
+
+        // Keep the phone screen awake while controlling slides.
+        async function requestWakeLock() {
+            if (wakeLock || !('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+            try {
+                wakeLock = await navigator.wakeLock.request('screen');
+                wakeLock.addEventListener('release', function () { wakeLock = null; });
+            } catch (e) {}
+        }
+        function releaseWakeLock() {
+            if (wakeLock) wakeLock.release().catch(function () {});
+            wakeLock = null;
+        }
+        document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible' && state && stream) requestWakeLock();
+        });
+
+        $('joinForm').addEventListener('submit', join);
+        $('prevBtn').addEventListener('click', function () { navigate('prev'); });
+        $('nextBtn').addEventListener('click', function () { navigate('next'); });
+        document.querySelectorAll('[data-leave]').forEach(function (b) { b.addEventListener('click', leave); });
+        document.addEventListener('keydown', function (e) {
+            if (e.target && e.target.tagName === 'INPUT') return;
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); navigate('next'); }
+            if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); navigate('prev'); }
+        });
+
+        // ---------------- start ----------------
+
+        if (!/^[A-Za-z0-9_-]{1,64}$/.test(sessionId)) {
+            done('Invalid link', 'Scan the QR code shown on the presentation screen.');
+            return;
+        }
+        let saved = null;
+        try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+        if (saved) {
+            deviceToken = saved;
+            connect();
+        } else if (joinKey) {
+            $('title').textContent = 'Presentation';
+            screen('Join');
+        } else {
+            done('Invalid link', 'Scan the QR code shown on the presentation screen.');
+        }
+    })();
+    </script>
+</body>
+</html>
